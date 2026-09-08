@@ -1,21 +1,20 @@
 package com.karthi.store.model;
 
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.*;
 import lombok.Data;
 
-
 @Entity
-@Table(name = "users")
+@Table(name = "dummy_users")
 @Data
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(nullable = false)
-    private String name;
-
-    @Column(nullable = false)
+    private String username;
     private String password;
-
 }

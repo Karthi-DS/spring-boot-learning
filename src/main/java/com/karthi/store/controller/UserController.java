@@ -1,35 +1,23 @@
 package com.karthi.store.controller;
 
+
 import com.karthi.store.model.User;
 import com.karthi.store.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/user")
 public class UserController {
 
-    private final UserService userService;
+    @Autowired
+    private UserService userService;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
-
-    @GetMapping
-    public List<User> getUsers() {
-        return userService.getUsers();
-    }
 
     @PostMapping
-    public String saveUser(@RequestBody User user) {
+    public String register(@RequestBody User user){
         userService.createUser(user);
-        return "User Created Successfully";
+        return "user registered successfully";
     }
 
-    @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable Integer id) {
-        userService.deleteUser(id);
-        return "User Deleted Successfully";
-    }
 }
